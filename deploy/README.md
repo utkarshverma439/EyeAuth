@@ -99,6 +99,9 @@ curl https://auth.example.com/healthz                 # your EYEAUTH_DOMAIN
   only short-lived capture state and rate-limit counters, runs without persistence and needs no backup.
 - **Upgrades.** Update the source and run the `up -d --build` command above again. The schema is created and
   extended automatically.
+- **PostgreSQL major versions** (for example 19 → 20) cannot open each other's data folder. Before changing the
+  `postgres` image's major version, dump the database (`pg_dump`), start the new version on an empty volume and
+  restore, or use `pg_upgrade`. Minor updates (19.0 → 19.1) need nothing.
 - **Changing the eye model.** Re-calibrate (`scripts/calibrate_policy.py` and
   `scripts/calibrate_identification.py`, see [docs/training.md](../docs/training.md)), and have every user register
   again: vectors from different models are not comparable.

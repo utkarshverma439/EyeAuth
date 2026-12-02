@@ -233,7 +233,7 @@ people are registered.
 Yes. By default EyeAuth is a local, single-machine app (FastAPI under uvicorn on 127.0.0.1, SQLite store,
 in-memory capture state). For a multi-user service, install the `server` extra or use the Docker stack in
 [deploy/](https://github.com/utkarshverma439/EyeAuth/blob/main/deploy/README.md): Caddy (HTTPS, load balancing),
-several app workers, PostgreSQL 17 and Valkey 8 (Redis-compatible) for capture state and rate limits, with
+several app workers, PostgreSQL 19 and Valkey 9 (Redis-compatible) for capture state and rate limits, with
 `/healthz`, `/readyz` and `/metrics` endpoints. Even then, EyeAuth remains a research prototype without
 independent security testing.
 

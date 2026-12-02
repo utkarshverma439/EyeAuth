@@ -605,13 +605,13 @@ database holds accounts, sessions and lockouts.
 
 ```mermaid
 flowchart LR
-    user(["Browser"]) -- "HTTPS 443" --> caddy["Caddy 2.8<br/>Let's Encrypt · body ≤ 16 MB<br/>least_conn · health check /healthz<br/>/metrics answered 404"]
+    user(["Browser"]) -- "HTTPS 443" --> caddy["Caddy 2.11<br/>Let's Encrypt · body ≤ 16 MB<br/>least_conn · health check /healthz<br/>/metrics answered 404"]
     subgraph internal["Internal network · no published ports"]
         caddy --> a1["app container<br/>uvicorn · WORKERS processes<br/>port 8000"]
         caddy --> a2["app container"]
-        a1 --> pg[("PostgreSQL 17<br/>accounts · sessions · lockouts<br/>encrypted looks · audit")]
+        a1 --> pg[("PostgreSQL 19<br/>accounts · sessions · lockouts<br/>encrypted looks · audit")]
         a2 --> pg
-        a1 --> vk[("Valkey 8<br/>captures (encrypted, 60 s)<br/>rate limits · no persistence")]
+        a1 --> vk[("Valkey 9<br/>captures (encrypted, 60 s)<br/>rate limits · no persistence")]
         a2 --> vk
     end
     models[["Models folder<br/>mounted read-only at /models"]] -.-> a1

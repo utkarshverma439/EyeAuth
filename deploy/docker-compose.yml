@@ -51,7 +51,8 @@ services:
       POSTGRES_USER: eyeauth
       POSTGRES_DB: eyeauth
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes: [pgdata:/var/lib/postgresql/data]
+    # PostgreSQL 18+ images keep data in /var/lib/postgresql/<major>/docker; mount the parent folder
+    volumes: [pgdata:/var/lib/postgresql]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U eyeauth -d eyeauth"]
       interval: 10s

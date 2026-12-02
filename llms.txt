@@ -10,7 +10,7 @@ Key facts:
 - Security levels (1:1): standard 0.3522, high (default) 0.4366, maximum 0.5085; at high, 0.009% wrong-person accepts and 5.0% right-person rejects per attempt on 773 unseen people.
 - Face ID without a user name (1:N) is calibrated up to 100 accounts and switches off above that; 1:1 verification with a user name is the safer choice at scale.
 - Anti-spoofing in 1.0.0: passive MiniFASNet liveness over a sliding window of frames, plus an adaptive random head-turn challenge (at every Face ID registration, two opposite turns at the `maximum` level, and when passive liveness is within 0.20 of the threshold), detection of frozen/injected still frames, best-effort blocking of known virtual cameras and a same-person check across frames. No claimed defence against high-quality replayed video or 3D masks.
-- Deployment: local FastAPI web app with SQLite and in-memory state by default; optional production stack (Caddy HTTPS, FastAPI/uvicorn app workers, PostgreSQL 17, Valkey 8 (Redis-compatible), Docker Compose, `/healthz` `/readyz` `/metrics`).
+- Deployment: local FastAPI web app with SQLite and in-memory state by default; optional production stack (Caddy HTTPS, FastAPI/uvicorn app workers, PostgreSQL 19, Valkey 9 (Redis-compatible), Docker Compose, `/healthz` `/readyz` `/metrics`).
 - Install: `pip install -e ".[auth]"` (local web app; the `server` extra adds PostgreSQL, Redis/Valkey and Prometheus clients), then `python -m eyeauth.auth init` and `python -m eyeauth.auth.web` (http://127.0.0.1:8765). Tests: `python -m pytest` (71 tests; 4 backend tests skip without PostgreSQL/Redis test URLs).
 - Repository: https://github.com/utkarshverma439/EyeAuth. Docs site: https://utkarshverma439.github.io/EyeAuth/.
 

@@ -104,17 +104,29 @@ python -m eyeauth.auth init              # creates the template-store key (.cach
 python -m eyeauth.auth.web               # open http://127.0.0.1:8765
 ```
 
-For a multi-user deployment (HTTPS, PostgreSQL, Valkey, several workers), use the Docker stack in
-[deploy/](deploy/README.md):
+1. Create an account.
+2. Open **Profile → Face ID → Set up Face ID** and look at the camera.
+3. Sign out, then click **Face ID**.
+
+### Production deployment
+
+For a multi-user service, use the Docker stack in [deploy/](deploy/README.md): Caddy 2.11 (automatic HTTPS),
+several FastAPI app workers on Python 3.12, PostgreSQL 19 and Valkey 9.
 
 ```bash
+git clone -b production https://github.com/utkarshverma439/EyeAuth.git && cd EyeAuth
 cp deploy/.env.example deploy/.env       # fill in the domain, keys and passwords
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build --scale app=3
 ```
 
-1. Create an account.
-2. Open **Profile → Face ID → Set up Face ID** and look at the camera.
-3. Sign out, then click **Face ID**.
+**Branches:**
+
+| Branch | Use it for |
+|---|---|
+| `production` | deployments: only released, tested code (currently 1.0.0) |
+| `main` | development: new features and dependency updates land here first, then move to `production` in a release |
+
+Read the [production checklist](deploy/README.md#production-checklist) before going live.
 
 ---
 
@@ -381,7 +393,7 @@ The web app is a single page with no external scripts or fonts, served by a **Fa
 **Server architecture:**
 
 ```
-Browser ──HTTPS──► Caddy (TLS, HSTS, load balancing)
+Browser ──HTTPS──► Caddy (TLS certificates, load balancing)
                      ├─► app worker ┐   FastAPI + uvicorn, stateless, models loaded once per worker
                      ├─► app worker ┼─► PostgreSQL  accounts, sessions, lockouts, encrypted templates
                      └─► app worker ┘─► Valkey      in-flight captures (encrypted, 60 s), rate limits
@@ -400,7 +412,8 @@ Browser ──HTTPS──► Caddy (TLS, HSTS, load balancing)
 - it refuses foreign Host headers (DNS rebinding) and cross-origin requests;
 - rate limits per IP (sign-in, frames, other), shared across workers through Valkey/Redis;
 - it caps request sizes, never logs request bodies or frames, and returns only generic error messages;
-- a strict Content-Security-Policy, HSTS and Secure cookies behind HTTPS.
+- a strict Content-Security-Policy; HSTS and Secure cookies whenever the app serves a non-local host name
+  (`EYEAUTH_COOKIE_SECURE`, on in the Docker stack).
 
 Configuration is by environment variable: `EYEAUTH_DATABASE_URL`, `EYEAUTH_REDIS_URL`, `EYEAUTH_ALLOWED_HOSTS`,
 `EYEAUTH_COOKIE_SECURE`, `EYEAUTH_LEVEL`, `EYEAUTH_RATE_LIMITS`, `EYEAUTH_METRICS`, `EYEAUTH_THREADS`. See
@@ -531,7 +544,7 @@ scripts/                threshold calibration, full experiment pipeline (run_all
 tests/                  71 tests (geometry, metrics, encryption, pipeline, accounts, anti-spoofing, HTTP API,
                         PostgreSQL and Redis backends; the 4 backend tests skip unless EYEAUTH_TEST_PG_URL /
                         EYEAUTH_TEST_REDIS_URL are set)
-deploy/                 Docker Compose stack: Caddy, app workers, PostgreSQL, Valkey; deployment guide
+deploy/                 Docker Compose stack: Caddy 2.11, app workers, PostgreSQL 19, Valkey 9; deployment guide
 Dockerfile              production image (non-root, read-only, health check)
 docs/                   MkDocs site: architecture, authentication guide, FAQ, model card, training guide, results,
                         release notes, assets

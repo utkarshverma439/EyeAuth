@@ -84,7 +84,7 @@ are stable; it is not a security certification. It includes:
 - adaptive active anti-spoofing: a random head-turn challenge at every Face ID registration, at the `maximum`
   level (two opposite turns) and when passive liveness is borderline;
 - detection of frozen or injected still frames, and best-effort blocking of known virtual cameras;
-- a production server option: FastAPI app workers behind Caddy (HTTPS), PostgreSQL 17, Valkey 8
+- a production server option: FastAPI app workers behind Caddy (HTTPS), PostgreSQL 19, Valkey 9
   (Redis-compatible), Docker images and Docker Compose, plus `/healthz`, `/readyz` and `/metrics`
   ([deployment guide](https://github.com/utkarshverma439/EyeAuth/blob/main/deploy/README.md)). SQLite and
   in-memory state remain for local use.

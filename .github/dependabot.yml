@@ -23,6 +23,11 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # Stay on the Python version the image is tested with; move up only when onnxruntime, opencv and
+      # insightface publish wheels for the new version (python:3.15-slim failed the Docker build).
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker-compose
     directory: "/deploy"
     schedule:

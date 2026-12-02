@@ -166,8 +166,8 @@ Pulled as container images by `deploy/docker-compose.yml`; none are vendored or 
 
 | Component | Image | Licence |
 |---|---|---|
-| Caddy (HTTPS reverse proxy) | `caddy:2.8` | Apache-2.0 |
-| PostgreSQL | `postgres:17-alpine` | PostgreSQL Licence (permissive) |
-| Valkey (Redis-compatible cache) | `valkey/valkey:8-alpine` | BSD-3-Clause. Chosen over Redis 7.4+, whose licence is not OSI-approved; Redis-compatible services such as managed Redis also work via `EYEAUTH_REDIS_URL` |
+| Caddy (HTTPS reverse proxy) | `caddy:2.11` | Apache-2.0 |
+| PostgreSQL | `postgres:19-alpine` | PostgreSQL Licence (permissive) |
+| Valkey (Redis-compatible cache) | `valkey/valkey:9-alpine` | BSD-3-Clause. Chosen over Redis 7.4+, whose licence is not OSI-approved; Redis-compatible services such as managed Redis also work via `EYEAUTH_REDIS_URL` |
 | Python base image | `python:3.12-slim` (Debian) | PSF licence for Python; Debian packages under their own licences |
 

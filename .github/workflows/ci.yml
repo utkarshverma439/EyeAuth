@@ -28,7 +28,7 @@ jobs:
         python-version: ["3.10", "3.12"]
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_PASSWORD: ci
           POSTGRES_DB: eyeauth
@@ -36,7 +36,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
       redis:
-        image: valkey/valkey:8-alpine
+        image: valkey/valkey:9-alpine
         ports: ["6379:6379"]
         options: >-
           --health-cmd "valkey-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
