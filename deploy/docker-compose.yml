@@ -6,7 +6,7 @@ name: eyeauth
 
 services:
   caddy:
-    image: caddy:2.8
+    image: caddy:2.11
     restart: unless-stopped
     ports: ["80:80", "443:443"]
     environment:
