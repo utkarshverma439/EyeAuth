@@ -1,0 +1,25 @@
+Auvora EyeAuth
+Copyright 2026 Utkarsh Verma
+
+This product includes software developed by the EyeAuth contributors and licensed under the Apache License,
+Version 2.0 (see LICENSE). The Apache License applies only to original EyeAuth source code and documentation.
+
+This product includes or depends on third-party components that are licensed separately and are NOT covered by
+the Apache License 2.0 of this project. In particular:
+
+- Portions of eyeauth/models/backbones.py (the IR-50 network definition) are adapted from AdaFace / CVLFace,
+  Copyright (c) 2022 Minchul Kim, licensed under the MIT License.
+
+- The 112x112 face alignment template (eyeauth/geometry.py, eyeauth/inference.py) is the template published with
+  InsightFace (https://github.com/deepinsight/insightface), whose code is released under the MIT License by the
+  InsightFace Contributors. InsightFace pretrained models (including the face detector used by
+  eyeauth/auth/locator.py) are licensed separately for non-commercial research only and are not included.
+
+- eyeauth/auth/liveness.py runs the MiniFASNet anti-spoofing models from Silent-Face-Anti-Spoofing (Minivision,
+  https://github.com/minivision-ai/Silent-Face-Anti-Spoofing, Apache License 2.0). The model files are not included.
+
+- No pretrained or fine-tuned model weights are distributed with this repository. Weights produced by the
+  EyeAuth training code from AdaFace, EdgeFace, InsightFace, CelebA or LFW material remain subject to those
+  upstream terms, which restrict commercial use. The Apache License 2.0 does not apply to such weights.
+
+See THIRD_PARTY_NOTICES.md for full notices, licence texts and details.

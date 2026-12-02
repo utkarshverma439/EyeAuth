@@ -1,0 +1,47 @@
+{
+  "eyeband_ir50_v0.1": {
+    "file": "eyeband_ir50_v0.1.onnx",
+    "sha256_plain_onnx": "18224f96f51bf2466e54c4cb4711685fefeafa1e0218db97effe82d9a75328ae",
+    "input": {
+      "name": "input",
+      "dtype": "float32",
+      "shape": [
+        "N",
+        3,
+        112,
+        112
+      ],
+      "layout": "RGB, (pixel/255 - 0.5)/0.5"
+    },
+    "output": {
+      "name": "embedding",
+      "dtype": "float32",
+      "shape": [
+        "N",
+        512
+      ],
+      "normalised": true
+    },
+    "thresholds": {
+      "strict_far_1e-3": 0.3083,
+      "balanced": 0.2109
+    },
+    "distributed": false,
+    "licence": "not Apache-2.0; derived from AdaFace WebFace4M weights and CelebA (non-commercial research only). See THIRD_PARTY_NOTICES.md.",
+    "policy_thresholds": {
+      "standard": 0.3522,
+      "high": 0.4366,
+      "maximum": 0.5085,
+      "note": "for the eyeauth.auth decision rule (best of up to 3 variants); see docs/authentication.md"
+    }
+  },
+  "liveness": {
+    "files": {
+      "2.7_80x80_MiniFASNetV2.onnx": "0cbe5caec95c31de9d2ef845cb85407d76aecd1b6a2c0e343f7d35306bfbccb8",
+      "4_0_0_80x80_MiniFASNetV1SE.onnx": "a25886a85cdcfa2c4ea23edb71de35f250c17827b4cadd253a972b28c80fdf1e"
+    },
+    "source": "https://github.com/minivision-ai/Silent-Face-Anti-Spoofing",
+    "licence": "Apache-2.0 (upstream)",
+    "distributed": false
+  }
+}

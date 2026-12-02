@@ -1,0 +1,21 @@
+# Install once: pip install pre-commit && pre-commit install
+# Run on everything: pre-commit run --all-files
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+        args: [--unsafe]  # mkdocs.yml uses a !!python/name tag for the Mermaid fence
+      - id: end-of-file-fixer
+        exclude: ^(llms-full\.txt|docs/results/.*\.json)$
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6  # keep in step with ruff in .github/workflows/ci.yml
+    hooks:
+      - id: ruff
+        args: [--fix]
+      # No ruff-format hook: the code base is not ruff-formatted, and reformatting whole files adds unrelated diffs.

@@ -1,0 +1,95 @@
+site_name: Auvora EyeAuth
+site_description: >-
+  Open-source eye-region biometric authentication: recognises people from the eyes, so it works with masks.
+  Passive liveness, calibrated thresholds, encrypted templates, local web app, CLI, Python API and training pipeline.
+site_author: Utkarsh Verma
+site_url: https://utkarshverma439.github.io/EyeAuth/
+repo_url: https://github.com/utkarshverma439/EyeAuth
+repo_name: utkarshverma439/EyeAuth
+edit_uri: edit/main/docs/
+copyright: Copyright 2026 Utkarsh Verma. Code licensed under Apache-2.0; model weights are not distributed.
+
+docs_dir: docs
+exclude_docs: |
+  requirements.txt
+  promotion.md
+  assets/social-preview.html
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/auvora-banner.jpg
+  favicon: assets/auvora-banner.jpg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+nav:
+  - Home: index.md
+  - FAQ: faq.md
+  - Architecture: ARCHITECTURE.md
+  - Authentication guide: authentication.md
+  - Training and evaluation: training.md
+  - Model card: model-card.md
+  - Results: results/results.md
+  - Releases:
+      - v1.0.0: releases/v1.0.0.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  omitted_files: warn
+  absolute_links: info
+  unrecognized_links: info
+  links:
+    not_found: info
+    anchors: info
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/utkarshverma439/EyeAuth

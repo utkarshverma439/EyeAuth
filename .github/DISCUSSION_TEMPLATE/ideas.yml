@@ -1,0 +1,49 @@
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea for Auvora EyeAuth. Please do **not** attach real face or eye photos, embeddings,
+        datasets, model weights or keys. Security vulnerabilities go to private reporting (see SECURITY.md), not here.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed idea
+      description: Describe the change or feature. Mention which part it touches (training, inference, auth pipeline, web app, server, docs).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Recognition model / training
+        - Liveness and anti-spoofing
+        - Authentication pipeline and decisions
+        - Web app / UX
+        - Production server and deployment
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing discussions and issues.
+          required: true
+        - label: My post contains no biometric data, weights or keys.
+          required: true

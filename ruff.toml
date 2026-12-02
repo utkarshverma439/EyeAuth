@@ -1,0 +1,23 @@
+# Ruff configuration (lint). Run: ruff check .
+line-length = 120
+target-version = "py310"
+extend-exclude = [".cache", "auvora_eyeauth.egg-info", "site"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = [
+  "E501",  # line too long: a few long lines (tables, URLs, CLI help) exceed 120; the formatter handles code
+  "E702",  # multiple statements on one line (semicolon): compact style used in parts of the code base
+  "E731",  # lambda assignment: used for small local helpers
+  "E741",  # ambiguous variable name (l, I): used in maths-style code
+  "B905",  # zip() without strict=: adding it would change behaviour; review case by case
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["B017"]  # pytest.raises(Exception) in tests
+
+[lint.isort]
+known-first-party = ["eyeauth"]
+
+[format]
+quote-style = "double"

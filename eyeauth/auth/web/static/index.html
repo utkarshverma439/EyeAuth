@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- Copyright 2026 Utkarsh Verma. Licensed under the Apache License, Version 2.0 (see LICENSE).
+     SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auvora EyeAuth</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/auvora-icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/auvora-icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+    <symbol id="i-faceid" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 9v1.5M15 9v1.5M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      </svg>
+
+  <!-- ============ sign in / sign up ============ -->
+  <section class="auth" id="authScreen" hidden>
+    <div class="hero" id="hero">
+      <div class="starfield" aria-hidden="true"></div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <img class="circuit left" src="/auvora-circuit-left.png" alt="">
+        <div class="tilt" id="tilt">
+          <div class="halo"></div>
+          <div class="orbit o1"><i></i></div>
+          <div class="orbit o2"><i></i></div>
+          <div class="orbit o3"></div>
+          <div class="emblem-wrap">
+            <img class="emblem" src="/auvora-emblem.png" alt="">
+            <div class="scan"></div>
+          </div>
+        </div>
+        <img class="circuit right" src="/auvora-circuit-right.png" alt="">
+        <div class="floor"></div>
+      </div>
+      <div class="brand-block">
+        <h1 class="brand-big" aria-label="Auvora EyeAuth">
+          <span class="wordmark xl">AUVORA</span>
+          <span class="sub xl">Eye<em>Auth</em></span>
+        </h1>
+        <p class="tagline">SEE. VERIFY. SECURE.</p>
+        <p class="framework"><span></span>Open-Source Biometric Authentication Framework<span></span></p>
+      </div>
+      <ul class="pillars">
+        <li><svg><use href="#i-shield"/></svg><span>Secure<br>Authentication</span></li>
+        <li><svg><use href="#i-eye"/></svg><span>Eye &amp; Face<br>Verification</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 11v4"/><path d="M8.5 7.5A5 5 0 0 1 17 11v2"/><path d="M7 11a5 5 0 0 0 .3 1.7"/><path d="M5.5 5.5A8 8 0 0 1 20 11v1.5"/><path d="M4 9.5A8 8 0 0 0 4 11c0 2 .3 3.6 1 5"/><path d="M9.5 19c-.8-1.6-1.3-3.7-1.5-6"/><path d="M14.5 20c.4-1.3.6-2.6.5-4"/></svg><span>Liveness<br>Detection</span></li>
+        <li><svg><use href="#i-lock"/></svg><span>Privacy<br>First</span></li>
+      </ul>
+    </div>
+
+    <div class="auth-side">
+      <div class="auth-card" id="signinCard">
+        <h2>Sign in to Auvora</h2>
+        <p class="muted">Use your password, or simply look at the camera.</p>
+        <form id="signinForm" novalidate>
+          <label class="field">User name
+            <span class="input"><svg><use href="#i-user"/></svg><input id="siUser" autocomplete="username" maxlength="64" placeholder="Enter user name" spellcheck="false" required></span>
+          </label>
+          <label class="field">Password
+            <span class="input"><svg><use href="#i-lock"/></svg><input id="siPass" type="password" autocomplete="current-password" maxlength="256" placeholder="Enter password" required></span>
+          </label>
+          <p class="form-error" id="siError" role="alert" hidden></p>
+          <button class="btn primary block" id="siBtn" type="submit">Sign in</button>
+        </form>
+        <div class="divider"><span>or sign in with</span></div>
+        <button class="btn outline block faceid" id="faceIdBtn" type="button"><svg><use href="#i-faceid"/></svg>Face ID</button>
+        <p class="switch">New to Auvora? <button class="link" id="toSignup" type="button">Create an account</button></p>
+      </div>
+
+      <div class="auth-card" id="signupCard" hidden>
+        <h2>Create your account</h2>
+        <p class="muted">Start with a password. Add Face ID from your profile.</p>
+        <form id="signupForm" novalidate>
+          <label class="field">User name
+            <span class="input"><svg><use href="#i-user"/></svg><input id="suUser" autocomplete="username" maxlength="64" placeholder="Choose a user name" spellcheck="false" required></span>
+          </label>
+          <label class="field">Password
+            <span class="input"><svg><use href="#i-lock"/></svg><input id="suPass" type="password" autocomplete="new-password" maxlength="256" placeholder="At least 10 characters" required></span>
+          </label>
+          <label class="field">Confirm password
+            <span class="input"><svg><use href="#i-lock"/></svg><input id="suPass2" type="password" autocomplete="new-password" maxlength="256" placeholder="Repeat password" required></span>
+          </label>
+          <p class="form-error" id="suError" role="alert" hidden></p>
+          <button class="btn primary block" id="suBtn" type="submit">Create account</button>
+        </form>
+        <p class="switch">Already have an account? <button class="link" id="toSignin" type="button">Sign in</button></p>
+      </div>
+
+      <footer class="auth-foot">
+        <span>Auvora EyeAuth 1.0.0 · © 2026 Utkarsh Verma</span>
+        <span id="levelNote"></span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ signed-in app ============ -->
+  <section class="app" id="appScreen" hidden>
+    <header class="nav">
+      <div class="nav-brand"><img src="/auvora-mark.png" alt="" width="40" height="40"><span class="wordmark dark">AUVORA</span><span class="sub dark">Eye<em>Auth</em></span></div>
+      <nav class="nav-links" aria-label="Main"><a class="active" href="#profile">Profile</a></nav>
+      <div class="nav-user">
+        <span class="avatar" id="navAvatar"></span><span id="navName"></span>
+        <button class="btn ghost small" id="signOutBtn" type="button"><svg><use href="#i-out"/></svg>Sign out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="welcome-banner" id="welcomeBanner" hidden></div>
+      <section class="card profile-head">
+        <span class="avatar big" id="pAvatar"></span>
+        <div>
+          <h1 id="pName"></h1>
+          <p class="muted" id="pSince"></p>
+        </div>
+        <div class="badges" id="pBadges"></div>
+      </section>
+
+      <div class="grid">
+        <section class="card faceid-card">
+          <div class="card-head">
+            <div><h2><svg class="h-icon"><use href="#i-faceid"/></svg>Face ID</h2>
+              <p class="muted">Register up to <span id="maxV">3</span> looks so Auvora recognises you in more situations. Capture is automatic: just look at the camera.</p></div>
+          </div>
+          <div class="slots" id="slots"></div>
+          <div class="variant-picker" id="picker" hidden>
+            <p class="picker-title">Which look are you registering?</p>
+            <div class="chips" id="pickerChips"></div>
+            <div class="picker-custom" id="pickerCustomWrap" hidden>
+              <input id="pickerCustom" maxlength="32" placeholder="Name this look, e.g. Contact lenses">
+              <button class="btn primary small" id="pickerCustomGo" type="button">Start</button>
+            </div>
+            <button class="link" id="pickerCancel" type="button">Cancel</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><svg class="h-icon"><use href="#i-lock"/></svg>Password</h2>
+          <p class="muted" id="pwNote"></p>
+          <form id="pwForm" novalidate>
+            <label class="field" id="pwCurrentWrap">Current password
+              <span class="input"><svg><use href="#i-lock"/></svg><input id="pwCurrent" type="password" autocomplete="current-password" maxlength="256"></span>
+            </label>
+            <label class="field">New password
+              <span class="input"><svg><use href="#i-lock"/></svg><input id="pwNew" type="password" autocomplete="new-password" maxlength="256" placeholder="At least 10 characters"></span>
+            </label>
+            <p class="form-error" id="pwError" role="alert" hidden></p>
+            <button class="btn outline" id="pwBtn" type="submit">Update password</button>
+          </form>
+        </section>
+
+
+        <section class="card danger-zone">
+          <h2>Delete account</h2>
+          <p class="muted">Removes your account, all face variants and sessions. This cannot be undone.</p>
+          <button class="btn danger" id="deleteBtn" type="button">Delete my account</button>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ Face ID capture (automatic) ============ -->
+  <div class="modal fid" id="capture" role="dialog" aria-modal="true" aria-labelledby="capTitle" hidden>
+    <div class="fid-card" id="fidCard">
+      <button class="fid-close" id="capCancel" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="fid-head">
+        <img src="/auvora-mark.png" alt="" width="42" height="42">
+        <div><h2 id="capTitle">Face ID</h2><p id="capSub">Look at the camera</p></div>
+      </div>
+      <div class="fid-stage">
+        <svg class="fid-ticks" id="ticks" viewBox="0 0 320 320" aria-hidden="true"></svg>
+        <div class="fid-cam">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="fid-scan" aria-hidden="true"></div>
+        </div>
+        <div class="fid-arrow" id="fidArrow" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+        <div class="fid-done" id="camDone" hidden><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      </div>
+      <p class="fid-status" id="capStatus" role="status" aria-live="polite">Starting camera…</p>
+      <div class="cap-actions">
+        <button class="btn primary" id="capRetry" type="button" hidden>Try again</button>
+        <button class="btn fid-ghost" id="capAlt" type="button" hidden></button>
+      </div>
+      <p class="fid-foot"><svg><use href="#i-shield"/></svg>Liveness checked on every frame · photos are never stored</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

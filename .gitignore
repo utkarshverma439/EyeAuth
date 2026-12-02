@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Caches, downloads, checkpoints (datasets, aligned face crops, teacher embeddings, runs)
+.cache/
+/reports/
+/runs/
+wandb/
+
+# Model weights and keys: never commit (see models/README.md)
+models/*
+!models/README.md
+!models/manifest.json
+*.onnx
+*.onnx.enc
+*.enc
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.npy
+*.key
+*.pem
+*.p12
+
+# Biometric data: photos, datasets, embeddings
+/data/
+/datasets/
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+*.mp4
+*.parquet
+!docs/**/*.png
+!docs/**/*.jpg
+!eyeauth/auth/web/static/*.png
+!docs/**/*.svg
+
+# Secrets, local configuration, logs
+.env
+.env.*
+!.env.example
+*.log
+/logs/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# MkDocs build output
+/site/

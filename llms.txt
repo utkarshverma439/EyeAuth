@@ -1,0 +1,57 @@
+# Auvora EyeAuth
+
+> Auvora EyeAuth is an open-source (Apache-2.0) biometric authentication framework in Python that recognises people from the eye region (periocular recognition), so it keeps working when a mask, scarf or hand covers the lower face. It includes the full sign-in pipeline (SCRFD face detection, quality checks, passive MiniFASNet liveness, two-point eye-band alignment, an IR-50 eye-band embedding network run with ONNX Runtime, calibrated 1:1 and 1:N decision rules, lockouts, AES-256-GCM encrypted templates), a local webcam web app, a CLI and Python API, and the training/evaluation pipeline (knowledge distillation from a full-face AdaFace teacher). It is a research prototype by Utkarsh Verma, not production-certified, and trained model weights are not distributed.
+
+Key facts:
+
+- Status: version 1.0.0 (initial public release, not yet tagged). 1.0.0 means a stable public API, HTTP endpoints, configuration and storage schema; it is not a security certification. Still a research prototype: no independent security review or presentation-attack (ISO/IEC 30107-3) testing.
+- Code licence: Apache-2.0. Model weights are NOT distributed and are NOT Apache-licensed: they inherit non-commercial terms from AdaFace/WebFace4M, CelebA and InsightFace models. Commercial use needs a retrain on inputs with commercial rights.
+- Reference accuracy of the internally trained `eyeband_ir50_v0.1` (person-disjoint): CelebA test 96.07% accuracy, 4.75% EER; LFW 99.22% (10-fold, optimistic upper bound). Not yet measured on webcams, real masks, spoof attacks or per demographic group.
+- Security levels (1:1): standard 0.3522, high (default) 0.4366, maximum 0.5085; at high, 0.009% wrong-person accepts and 5.0% right-person rejects per attempt on 773 unseen people.
+- Face ID without a user name (1:N) is calibrated up to 100 accounts and switches off above that; 1:1 verification with a user name is the safer choice at scale.
+- Anti-spoofing in 1.0.0: passive MiniFASNet liveness over a sliding window of frames, plus an adaptive random head-turn challenge (at every Face ID registration, two opposite turns at the `maximum` level, and when passive liveness is within 0.20 of the threshold), detection of frozen/injected still frames, best-effort blocking of known virtual cameras and a same-person check across frames. No claimed defence against high-quality replayed video or 3D masks.
+- Deployment: local FastAPI web app with SQLite and in-memory state by default; optional production stack (Caddy HTTPS, FastAPI/uvicorn app workers, PostgreSQL 17, Valkey 8 (Redis-compatible), Docker Compose, `/healthz` `/readyz` `/metrics`).
+- Install: `pip install -e ".[auth]"` (local web app; the `server` extra adds PostgreSQL, Redis/Valkey and Prometheus clients), then `python -m eyeauth.auth init` and `python -m eyeauth.auth.web` (http://127.0.0.1:8765). Tests: `python -m pytest` (71 tests; 4 backend tests skip without PostgreSQL/Redis test URLs).
+- Repository: https://github.com/utkarshverma439/EyeAuth. Docs site: https://utkarshverma439.github.io/EyeAuth/.
+
+## Docs
+
+- [README](README.md): overview, quick start, step-by-step explanation of the pipeline, accuracy, speed, API, licence
+- [Architecture](docs/ARCHITECTURE.md): system context, modules, Mermaid flow charts, decision logic, data model, security boundaries, HTTP API
+- [Authentication guide](docs/authentication.md): security levels, Face ID (1:N) limits, web app, streaming capture API, CLI, reason codes
+- [Model card](docs/model-card.md): eyeband_ir50_v0.1 architecture, training data, evaluation, known issues, licence
+- [Training guide](docs/training.md): download, detection/alignment, distillation training, evaluation, export
+- [Results](docs/results/results.md): person-disjoint CelebA and LFW verification results
+- [FAQ](docs/faq.md): common questions about accuracy, liveness, privacy, licensing and scale
+- [Release notes v1.0.0](docs/releases/v1.0.0.md): highlights, install, known limitations
+- [Changelog](CHANGELOG.md): changes per version (1.0.0 is the initial public release)
+- [Models](models/README.md): why no weights are distributed and how to use a model you are entitled to use
+- [Third-party notices](THIRD_PARTY_NOTICES.md): licences of InsightFace, AdaFace/CVLFace, EdgeFace, MiniFASNet, CelebA, LFW
+
+## Code
+
+- [eyeauth/inference.py](eyeauth/inference.py): dependency-light runtime: eye-band preprocessing, ONNX embedding, encrypted models, SHA-256 integrity, CLI
+- [eyeauth/geometry.py](eyeauth/geometry.py): two-point similarity alignment and eye-band geometry (must stay pixel-identical to inference.py)
+- [eyeauth/auth/pipeline.py](eyeauth/auth/pipeline.py): register, add look, verify (1:1), identify (1:N), lockout, audit
+- [eyeauth/auth/config.py](eyeauth/auth/config.py): security levels and calibrated thresholds
+- [eyeauth/auth/capture.py](eyeauth/auth/capture.py): streaming capture sessions, sliding-window liveness, memory or Valkey/Redis state
+- [eyeauth/auth/liveness.py](eyeauth/auth/liveness.py): MiniFASNet passive liveness
+- [eyeauth/auth/locator.py](eyeauth/auth/locator.py): face detection and photo-quality checks
+- [eyeauth/auth/store.py](eyeauth/auth/store.py): AES-256-GCM encrypted store on SQLite or PostgreSQL
+- [eyeauth/auth/web/app.py](eyeauth/auth/web/app.py): FastAPI web app and HTTP API (rate limits, health, metrics)
+- [eyeauth/auth/antispoof.py](eyeauth/auth/antispoof.py): head-turn challenge, frozen-frame and virtual-camera checks
+- [deploy/README.md](deploy/README.md): production deployment (Docker, Caddy, PostgreSQL, Valkey) and checklist
+- [eyeauth/train.py](eyeauth/train.py): eye-band distillation training
+- [eyeauth/evaluate.py](eyeauth/evaluate.py): EER, FAR/FRR, LFW 10-fold evaluation
+- [examples/verify_pair.py](examples/verify_pair.py): compare two photos using only the eye region
+
+## Optional
+
+- [Architecture diagrams source](docs/ARCHITECTURE.md): Mermaid sources for all flows
+- [Policy calibration data](docs/results/policy_calibration.json): 1:1 threshold calibration output
+- [Identification calibration data](docs/results/identification_calibration.json): 1:N threshold calibration output
+- [Contributing](CONTRIBUTING.md): ground rules (no biometric data, no weights or keys), development setup
+- [Security policy](SECURITY.md): private vulnerability reporting
+- [Agent guide](AGENTS.md): instructions for AI coding agents working in this repository
+- [Citation](CITATION.cff): how to cite this software
+- [Full text for LLMs](llms-full.txt): README and all docs concatenated

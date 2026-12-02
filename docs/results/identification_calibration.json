@@ -1,0 +1,43 @@
+{
+  "probes_valid": 777,
+  "probes_test": 773,
+  "reps": 400,
+  "rows": [
+    {
+      "accounts": 10,
+      "margin": 0.05,
+      "threshold": 0.52,
+      "test_trials": 309200,
+      "outsider_false_accept": 2.263906856403622e-05,
+      "wrong_account_accept": 6.468305304010349e-06,
+      "genuine_accept": 0.9120310478654593
+    },
+    {
+      "accounts": 50,
+      "margin": 0.05,
+      "threshold": 0.6,
+      "test_trials": 309200,
+      "outsider_false_accept": 6.46830530401035e-05,
+      "wrong_account_accept": 6.144890038809832e-05,
+      "genuine_accept": 0.8292367399741267
+    },
+    {
+      "accounts": 100,
+      "margin": 0.05,
+      "threshold": 0.63,
+      "test_trials": 309200,
+      "outsider_false_accept": 0.00015200517464424322,
+      "wrong_account_accept": 0.00014877102199223804,
+      "genuine_accept": 0.7671410090556274
+    },
+    {
+      "accounts": 300,
+      "margin": 0.05,
+      "threshold": 0.63,
+      "test_trials": 309200,
+      "outsider_false_accept": 0.0005142302716688228,
+      "wrong_account_accept": 0.0005142302716688228,
+      "genuine_accept": 0.7671410090556274
+    }
+  ]
+}

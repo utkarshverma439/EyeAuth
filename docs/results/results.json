@@ -1,0 +1,215 @@
+{
+  "run:ada_s2": {
+    "model": "run:ada_s2",
+    "description": "adaface student, stage 2, teacher adaface, ArcFace \u03bb=0.1",
+    "threshold_from_celeba_valid": 0.2109171748161316,
+    "secure_threshold_far_1e-3_from_celeba_valid": 0.30830124020576477,
+    "celeba_valid": {
+      "n_genuine": 20000,
+      "n_impostor": 100000,
+      "eer": 0.04969999999999998,
+      "eer_threshold": 0.1459336280822754,
+      "best_accuracy_on_this_set": 0.960445,
+      "best_accuracy_threshold": 0.2109171748161316,
+      "tar_at_far_1e-2": 0.93005,
+      "tar_at_far_1e-3": 0.8861
+    },
+    "score_0_100": {
+      "w": 17.985116958618164,
+      "b": -3.4910829067230225,
+      "formula": "100 / (1 + exp(-(w * cosine + b)))"
+    },
+    "celeba_test": {
+      "n_genuine": 20000,
+      "n_impostor": 100000,
+      "eer": 0.047549999999999995,
+      "eer_threshold": 0.14788734912872314,
+      "best_accuracy_on_this_set": 0.9609099999999999,
+      "best_accuracy_threshold": 0.19805766642093658,
+      "tar_at_far_1e-2": 0.93075,
+      "tar_at_far_1e-3": 0.8819,
+      "at_fixed_threshold": {
+        "threshold": 0.2109171748161316,
+        "accuracy": 0.960685,
+        "far": 0.01148,
+        "frr": 0.06715
+      },
+      "identities": 1000,
+      "at_secure_threshold": {
+        "threshold": 0.30830124020576477,
+        "accuracy": 0.943115,
+        "far": 0.00117,
+        "frr": 0.1126
+      }
+    },
+    "lfw_missing_faces_in_pairs": 0,
+    "lfw_10fold": {
+      "accuracy_mean": 0.9921666666666666,
+      "accuracy_std": 0.004349329450233309
+    },
+    "lfw_celeba_threshold": {
+      "n_genuine": 3000,
+      "n_impostor": 3000,
+      "eer": 0.0073333333333333185,
+      "eer_threshold": 0.2115240842103958,
+      "best_accuracy_on_this_set": 0.9935,
+      "best_accuracy_threshold": 0.2334381341934204,
+      "tar_at_far_1e-2": 0.993,
+      "tar_at_far_1e-3": 0.9823333333333333,
+      "at_fixed_threshold": {
+        "threshold": 0.2109171748161316,
+        "accuracy": 0.9923333333333333,
+        "far": 0.008,
+        "frr": 0.007333333333333333
+      },
+      "at_secure_threshold": {
+        "threshold": 0.30830124020576477,
+        "accuracy": 0.9901666666666666,
+        "far": 0.0006666666666666666,
+        "frr": 0.019
+      }
+    }
+  },
+  "raw-eyes:adaface": {
+    "model": "raw-eyes:adaface",
+    "description": "adaface frozen, eye band, no adapter",
+    "threshold_from_celeba_valid": 0.18849565088748932,
+    "secure_threshold_far_1e-3_from_celeba_valid": 0.29957279562950134,
+    "celeba_valid": {
+      "n_genuine": 20000,
+      "n_impostor": 100000,
+      "eer": 0.05095000000000002,
+      "eer_threshold": 0.1467890739440918,
+      "best_accuracy_on_this_set": 0.958775,
+      "best_accuracy_threshold": 0.18849565088748932,
+      "tar_at_far_1e-2": 0.92625,
+      "tar_at_far_1e-3": 0.88045
+    },
+    "score_0_100": {
+      "w": 18.83142852783203,
+      "b": -3.6025390625,
+      "formula": "100 / (1 + exp(-(w * cosine + b)))"
+    },
+    "celeba_test": {
+      "n_genuine": 20000,
+      "n_impostor": 100000,
+      "eer": 0.05075999999999999,
+      "eer_threshold": 0.1454198956489563,
+      "best_accuracy_on_this_set": 0.959205,
+      "best_accuracy_threshold": 0.19294831156730652,
+      "tar_at_far_1e-2": 0.9269,
+      "tar_at_far_1e-3": 0.88,
+      "at_fixed_threshold": {
+        "threshold": 0.18849565088748932,
+        "accuracy": 0.95896,
+        "far": 0.01848,
+        "frr": 0.0636
+      },
+      "identities": 1000,
+      "at_secure_threshold": {
+        "threshold": 0.29957279562950134,
+        "accuracy": 0.93986,
+        "far": 0.00103,
+        "frr": 0.11925
+      }
+    },
+    "lfw_missing_faces_in_pairs": 0,
+    "lfw_10fold": {
+      "accuracy_mean": 0.9916666666666666,
+      "accuracy_std": 0.004281744192888393
+    },
+    "lfw_celeba_threshold": {
+      "n_genuine": 3000,
+      "n_impostor": 3000,
+      "eer": 0.008000000000000004,
+      "eer_threshold": 0.2054440975189209,
+      "best_accuracy_on_this_set": 0.9928333333333333,
+      "best_accuracy_threshold": 0.2151111364364624,
+      "tar_at_far_1e-2": 0.993,
+      "tar_at_far_1e-3": 0.9823333333333333,
+      "at_fixed_threshold": {
+        "threshold": 0.18849565088748932,
+        "accuracy": 0.9913333333333333,
+        "far": 0.011,
+        "frr": 0.006333333333333333
+      },
+      "at_secure_threshold": {
+        "threshold": 0.29957279562950134,
+        "accuracy": 0.9885,
+        "far": 0.0,
+        "frr": 0.023
+      }
+    }
+  },
+  "teacher:adaface": {
+    "model": "teacher:adaface",
+    "description": "adaface full face (teacher)",
+    "threshold_from_celeba_valid": 0.20542079210281372,
+    "secure_threshold_far_1e-3_from_celeba_valid": 0.2379712015390396,
+    "celeba_valid": {
+      "n_genuine": 20000,
+      "n_impostor": 100000,
+      "eer": 0.03359999999999998,
+      "eer_threshold": 0.13035708665847778,
+      "best_accuracy_on_this_set": 0.9776750000000001,
+      "best_accuracy_threshold": 0.20542079210281372,
+      "tar_at_far_1e-2": 0.96125,
+      "tar_at_far_1e-3": 0.95505
+    },
+    "score_0_100": {
+      "w": 18.08576774597168,
+      "b": -3.7695839405059814,
+      "formula": "100 / (1 + exp(-(w * cosine + b)))"
+    },
+    "celeba_test": {
+      "n_genuine": 20000,
+      "n_impostor": 100000,
+      "eer": 0.03254999999999998,
+      "eer_threshold": 0.13096478581428528,
+      "best_accuracy_on_this_set": 0.97852,
+      "best_accuracy_threshold": 0.20622098445892334,
+      "tar_at_far_1e-2": 0.96345,
+      "tar_at_far_1e-3": 0.95655,
+      "at_fixed_threshold": {
+        "threshold": 0.20542079210281372,
+        "accuracy": 0.97849,
+        "far": 0.00327,
+        "frr": 0.03975
+      },
+      "identities": 1000,
+      "at_secure_threshold": {
+        "threshold": 0.2379712015390396,
+        "accuracy": 0.97792,
+        "far": 0.00116,
+        "frr": 0.043
+      }
+    },
+    "lfw_missing_faces_in_pairs": 0,
+    "lfw_10fold": {
+      "accuracy_mean": 0.9981666666666668,
+      "accuracy_std": 0.002166666666666668
+    },
+    "lfw_celeba_threshold": {
+      "n_genuine": 3000,
+      "n_impostor": 3000,
+      "eer": 0.002666666666666686,
+      "eer_threshold": 0.1903637945652008,
+      "best_accuracy_on_this_set": 0.9983333333333334,
+      "best_accuracy_threshold": 0.2746657133102417,
+      "tar_at_far_1e-2": 0.998,
+      "tar_at_far_1e-3": 0.997,
+      "at_fixed_threshold": {
+        "threshold": 0.20542079210281372,
+        "accuracy": 0.9976666666666667,
+        "far": 0.0016666666666666668,
+        "frr": 0.003
+      },
+      "at_secure_threshold": {
+        "threshold": 0.2379712015390396,
+        "accuracy": 0.998,
+        "far": 0.001,
+        "frr": 0.003
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Auvora EyeAuth",
+  "alternateName": "auvora-eyeauth",
+  "description": "Open-source biometric authentication framework that recognises people from the eye region (periocular recognition), so it keeps working when a mask, scarf or hand covers the lower face. Includes face detection and quality checks, passive liveness with an adaptive head-turn challenge, frozen-frame detection and virtual-camera blocking, eye-band alignment and embedding (ONNX Runtime), calibrated 1:1 verification and 1:N identification, lockouts, AES-256-GCM encrypted templates, a local web app, an optional production setup (FastAPI under uvicorn, PostgreSQL, Valkey/Redis, Caddy), CLI, Python API and a knowledge-distillation training pipeline. Research prototype; trained model weights are not distributed and are not Apache-licensed.",
+  "version": "1.0.0",
+  "softwareVersion": "1.0.0",
+  "developmentStatus": "https://www.repostatus.org/#active",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/utkarshverma439/EyeAuth",
+  "url": "https://utkarshverma439.github.io/EyeAuth/",
+  "issueTracker": "https://github.com/utkarshverma439/EyeAuth/issues",
+  "readme": "https://github.com/utkarshverma439/EyeAuth/blob/main/README.md",
+  "programmingLanguage": [
+    {
+      "@type": "ComputerLanguage",
+      "name": "Python",
+      "version": ">=3.10"
+    },
+    {
+      "@type": "ComputerLanguage",
+      "name": "JavaScript"
+    }
+  ],
+  "runtimePlatform": "Python 3.10+",
+  "operatingSystem": "OS Independent",
+  "applicationCategory": "Security; Biometric authentication; Computer vision",
+  "keywords": [
+    "biometrics",
+    "biometric authentication",
+    "periocular recognition",
+    "eye recognition",
+    "masked face recognition",
+    "face verification",
+    "liveness detection",
+    "anti-spoofing",
+    "knowledge distillation",
+    "onnx",
+    "python"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Utkarsh",
+      "familyName": "Verma"
+    }
+  ],
+  "copyrightHolder": {
+    "@type": "Person",
+    "givenName": "Utkarsh",
+    "familyName": "Verma"
+  },
+  "copyrightYear": 2026,
+  "softwareRequirements": [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "onnxruntime>=1.17"
+  ],
+  "referencePublication": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "ArcFace: Additive Angular Margin Loss for Deep Face Recognition",
+      "url": "https://arxiv.org/abs/1801.07698"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "AdaFace: Quality Adaptive Margin for Face Recognition",
+      "url": "https://arxiv.org/abs/2204.00964"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Distilling the Knowledge in a Neural Network",
+      "url": "https://arxiv.org/abs/1503.02531"
+    }
+  ]
+}

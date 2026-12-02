@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{#
+  Copyright 2026 Utkarsh Verma. Licensed under the Apache License, Version 2.0.
+  Adds schema.org SoftwareSourceCode structured data (JSON-LD) and social preview meta tags to every page.
+#}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Auvora EyeAuth">
+  <meta property="og:title" content="{% if page and page.title and not page.is_homepage %}{{ page.title }} - {% endif %}Auvora EyeAuth">
+  <meta property="og:description" content="{{ config.site_description | striptags | trim }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ config.site_url }}assets/social-preview.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Auvora EyeAuth",
+    "alternateName": "EyeAuth",
+    "description": "Open-source biometric authentication framework that recognises people from the eye region, so it keeps working when a mask, scarf or hand covers the lower face. Research prototype; trained model weights are not distributed.",
+    "codeRepository": "https://github.com/utkarshverma439/EyeAuth",
+    "url": "https://utkarshverma439.github.io/EyeAuth/",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.10+",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "version": "1.0.0",
+    "applicationCategory": "SecurityApplication",
+    "keywords": "biometrics, biometric authentication, periocular recognition, eye recognition, masked face recognition, face verification, liveness detection, anti-spoofing, onnx, python",
+    "author": {
+      "@type": "Person",
+      "name": "Utkarsh Verma"
+    },
+    "image": "https://utkarshverma439.github.io/EyeAuth/assets/social-preview.png"
+  }
+  </script>
+{% endblock %}

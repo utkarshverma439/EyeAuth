@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+message: "If you use Auvora EyeAuth in your research or software, please cite it as below."
+type: software
+title: "Auvora EyeAuth: open-source eye-region biometric authentication"
+authors:
+  - family-names: Verma
+    given-names: Utkarsh
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/utkarshverma439/EyeAuth"
+url: "https://utkarshverma439.github.io/EyeAuth/"
+keywords:
+  - biometrics
+  - biometric authentication
+  - periocular recognition
+  - eye recognition
+  - masked face recognition
+  - face verification
+  - liveness detection
+  - anti-spoofing
+  - knowledge distillation
+  - onnx
+  - python
+abstract: >-
+  Auvora EyeAuth is an open-source biometric authentication framework that
+  recognises people from the eye region, so it keeps working when a mask,
+  scarf or hand covers the lower face. It provides the complete pipeline from
+  face detection and quality checks, passive liveness (MiniFASNet) with an
+  adaptive head-turn challenge, frozen-frame detection and virtual-camera
+  blocking, two-point eye-band alignment and an IR-50 eye-band embedding network, to calibrated
+  1:1 verification and 1:N identification decisions with lockouts, encrypted
+  templates, a local web app, an optional production setup (FastAPI,
+  PostgreSQL, Valkey/Redis), a command line and a Python API. The eye-band
+  network is trained by knowledge distillation from a full-face AdaFace
+  teacher with an auxiliary ArcFace margin loss. The source code is licensed
+  under Apache-2.0; trained model weights are not distributed and inherit
+  non-commercial upstream terms. It is a research prototype and has not been
+  independently security-tested.
+references:
+  - type: conference-paper
+    title: "ArcFace: Additive Angular Margin Loss for Deep Face Recognition"
+    authors:
+      - family-names: Deng
+        given-names: Jiankang
+      - family-names: Guo
+        given-names: Jia
+      - family-names: Xue
+        given-names: Niannan
+      - family-names: Zafeiriou
+        given-names: Stefanos
+    collection-title: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    year: 2019
+    url: "https://arxiv.org/abs/1801.07698"
+  - type: conference-paper
+    title: "AdaFace: Quality Adaptive Margin for Face Recognition"
+    authors:
+      - family-names: Kim
+        given-names: Minchul
+      - family-names: Jain
+        given-names: Anil K.
+      - family-names: Liu
+        given-names: Xiaoming
+    collection-title: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    year: 2022
+    url: "https://arxiv.org/abs/2204.00964"
+  - type: article
+    title: "Distilling the Knowledge in a Neural Network"
+    authors:
+      - family-names: Hinton
+        given-names: Geoffrey
+      - family-names: Vinyals
+        given-names: Oriol
+      - family-names: Dean
+        given-names: Jeff
+    year: 2015
+    journal: "arXiv preprint arXiv:1503.02531"
+    url: "https://arxiv.org/abs/1503.02531"

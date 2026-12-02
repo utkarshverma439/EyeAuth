@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Copyright 2026 Utkarsh Verma. Licensed under the Apache License, Version 2.0.
+     Source of docs/assets/social-preview.png (1280x640). Re-render from the repository root with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+       --window-size=1280,640 --screenshot=docs/assets/social-preview.png "file://$PWD/docs/assets/social-preview.html" -->
+<title>Auvora EyeAuth social preview</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; color: #fff;
+    background:
+      radial-gradient(520px 440px at 25% 50%, rgba(37, 99, 235, .40), transparent 70%),
+      radial-gradient(360px 280px at 25% 50%, rgba(34, 211, 238, .18), transparent 70%),
+      radial-gradient(900px 700px at 100% 0%, rgba(30, 64, 175, .38), transparent 60%),
+      radial-gradient(800px 600px at 0% 100%, rgba(8, 47, 73, .6), transparent 60%),
+      linear-gradient(160deg, #050b24 0%, #030617 55%, #02040f 100%); position: relative; }
+  .stars { position: absolute; inset: 0; opacity: .6;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #9cc3ff, transparent), radial-gradient(1.5px 1.5px at 78% 12%, #fff, transparent),
+      radial-gradient(2px 2px at 64% 82%, #7dd3fc, transparent), radial-gradient(1.5px 1.5px at 22% 88%, #c7d2fe, transparent),
+      radial-gradient(1.5px 1.5px at 93% 58%, #fff, transparent), radial-gradient(2px 2px at 42% 8%, #93c5fd, transparent),
+      radial-gradient(1.5px 1.5px at 4% 52%, #e0f2fe, transparent), radial-gradient(1.5px 1.5px at 55% 94%, #bfdbfe, transparent),
+      radial-gradient(1.5px 1.5px at 86% 30%, #fff, transparent), radial-gradient(2px 2px at 97% 90%, #7dd3fc, transparent); }
+  .stage { position: absolute; left: 60px; top: 80px; width: 480px; height: 480px; }
+  .orbit { position: absolute; inset: 6%; border-radius: 50%; border: 1.5px solid rgba(56, 189, 248, .55);
+    transform: rotateX(70deg); box-shadow: 0 0 18px rgba(56, 189, 248, .25); }
+  .halo { position: absolute; inset: 12%; border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, .5) 0%, rgba(14, 165, 233, .2) 40%, transparent 68%); filter: blur(10px); }
+  .emblem { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    filter: drop-shadow(0 18px 30px rgba(2, 6, 23, .8)) drop-shadow(0 0 22px rgba(56, 189, 248, .45)); }
+  .floor { position: absolute; bottom: 4%; left: 50%; width: 420px; height: 60px; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(56, 189, 248, .4), rgba(37, 99, 235, .12) 45%, transparent 70%); filter: blur(6px); }
+  .text { position: absolute; left: 590px; right: 70px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .wordmark { font-size: 104px; font-weight: 800; letter-spacing: .12em; line-height: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 38%, #94a3b8 52%, #cbd5e1 64%, #ffffff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 18px rgba(37, 99, 235, .45)); }
+  .product { font-size: 64px; font-weight: 700; color: #e2e8f0; margin-top: 10px; letter-spacing: .005em; }
+  .product em { font-style: normal; background: linear-gradient(180deg, #67e8f9, #0ea5e9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { margin-top: 22px; font-size: 22px; letter-spacing: .5em; color: #e5edff; font-weight: 600; }
+  .rule { margin: 26px 0 22px; height: 1px; width: 520px; background: linear-gradient(90deg, rgba(56, 189, 248, .9), transparent); }
+  .subtitle { font-size: 29px; line-height: 1.3; color: #cfe0ff; font-weight: 500; }
+  .pills { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .pills span { font-size: 17px; color: #dbe6ff; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(96, 165, 250, .35);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); }
+</style></head>
+<body>
+  <div class="stars"></div>
+  <div class="stage">
+    <div class="halo"></div><div class="orbit"></div><div class="floor"></div>
+    <img class="emblem" src="../../eyeauth/auth/web/static/auvora-emblem.png" alt="">
+  </div>
+  <div class="text">
+    <div class="wordmark">AUVORA</div>
+    <div class="product">Eye<em>Auth</em></div>
+    <div class="tagline">SEE. VERIFY. SECURE.</div>
+    <div class="rule"></div>
+    <div class="subtitle">Open-source eye-region biometric authentication</div>
+    <div class="pills"><span>Works with masks</span><span>Liveness checks</span><span>Encrypted templates</span></div>
+  </div>
+</body></html>

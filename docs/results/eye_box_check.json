@@ -1,0 +1,13 @@
+{
+  "images_checked": 299,
+  "images_with_parsed_boxes": 292,
+  "boxes_per_image_histogram": {
+    "0": 7,
+    "1": 24,
+    "2": 256,
+    "3": 7,
+    "4": 5
+  },
+  "images_with_detected_face": 289,
+  "eye_keypoints_inside_a_drawn_box": "558/578 = 0.965"
+}
