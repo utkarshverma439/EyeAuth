@@ -40,7 +40,9 @@ Key facts:
 - [eyeauth/auth/store.py](eyeauth/auth/store.py): AES-256-GCM encrypted store on SQLite or PostgreSQL
 - [eyeauth/auth/web/app.py](eyeauth/auth/web/app.py): FastAPI web app and HTTP API (rate limits, health, metrics)
 - [eyeauth/auth/antispoof.py](eyeauth/auth/antispoof.py): head-turn challenge, frozen-frame and virtual-camera checks
+- [SETUP.md](SETUP.md): every setup command: local run, development and tests, Docker production, Oracle Cloud free hosting
 - [deploy/README.md](deploy/README.md): production deployment (Docker, Caddy, PostgreSQL, Valkey) and checklist
+- [deploy/oracle/README.md](deploy/oracle/README.md): one-script deployment on an Oracle Cloud Always Free ARM VM
 - [eyeauth/train.py](eyeauth/train.py): eye-band distillation training
 - [eyeauth/evaluate.py](eyeauth/evaluate.py): EER, FAR/FRR, LFW 10-fold evaluation
 - [examples/verify_pair.py](examples/verify_pair.py): compare two photos using only the eye region

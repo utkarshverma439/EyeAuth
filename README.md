@@ -91,8 +91,6 @@ Full system architecture, flow charts and data model: **[docs/ARCHITECTURE.md](d
 
 ```bash
 git clone https://github.com/utkarshverma439/EyeAuth.git && cd EyeAuth
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[auth]"                 # adds cryptography, insightface, FastAPI and uvicorn to the core runtime
 ```
 
 Put the model files in place. They are not in the repository; see [models/README.md](models/README.md):
@@ -100,9 +98,13 @@ Put the model files in place. They are not in the repository; see [models/README
 - `models/liveness/2.7_80x80_MiniFASNetV2.onnx` and `models/liveness/4_0_0_80x80_MiniFASNetV1SE.onnx`.
 
 ```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[auth]"                 # adds cryptography, insightface, FastAPI and uvicorn to the core runtime
 python -m eyeauth.auth init              # creates the template-store key (.cache/keys/store.key)
 python -m eyeauth.auth.web               # open http://127.0.0.1:8765
 ```
+
+All setup commands (local, development, Docker production, free Oracle Cloud hosting) are in [SETUP.md](SETUP.md).
 
 1. Create an account.
 2. Open **Profile → Face ID → Set up Face ID** and look at the camera.
@@ -125,6 +127,10 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 |---|---|
 | `production` | deployments: only released, tested code (currently 1.0.0) |
 | `main` | development: new features and dependency updates land here first, then move to `production` in a release |
+
+**Free hosting:** [deploy/oracle/](deploy/oracle/README.md) sets up the same stack on an Oracle Cloud Always Free
+ARM VM with one script (`sudo bash setup.sh --domain your.domain`). GitHub Pages can host only the docs site, not
+the app.
 
 Read the [production checklist](deploy/README.md#production-checklist) before going live.
 
@@ -545,6 +551,8 @@ tests/                  71 tests (geometry, metrics, encryption, pipeline, accou
                         PostgreSQL and Redis backends; the 4 backend tests skip unless EYEAUTH_TEST_PG_URL /
                         EYEAUTH_TEST_REDIS_URL are set)
 deploy/                 Docker Compose stack: Caddy 2.11, app workers, PostgreSQL 19, Valkey 9; deployment guide
+  oracle/               one-script setup for an Oracle Cloud Always Free VM
+SETUP.md                every setup command: local, development, production, Oracle Cloud
 Dockerfile              production image (non-root, read-only, health check)
 docs/                   MkDocs site: architecture, authentication guide, FAQ, model card, training guide, results,
                         release notes, assets

@@ -102,8 +102,6 @@ Full system architecture, flow charts and data model: **[docs/ARCHITECTURE.md](d
 
 ```bash
 git clone https://github.com/utkarshverma439/EyeAuth.git && cd EyeAuth
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[auth]"                 # adds cryptography, insightface, FastAPI and uvicorn to the core runtime
 ```
 
 Put the model files in place. They are not in the repository; see [models/README.md](models/README.md):
@@ -111,9 +109,13 @@ Put the model files in place. They are not in the repository; see [models/README
 - `models/liveness/2.7_80x80_MiniFASNetV2.onnx` and `models/liveness/4_0_0_80x80_MiniFASNetV1SE.onnx`.
 
 ```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[auth]"                 # adds cryptography, insightface, FastAPI and uvicorn to the core runtime
 python -m eyeauth.auth init              # creates the template-store key (.cache/keys/store.key)
 python -m eyeauth.auth.web               # open http://127.0.0.1:8765
 ```
+
+All setup commands (local, development, Docker production, free Oracle Cloud hosting) are in [SETUP.md](SETUP.md).
 
 1. Create an account.
 2. Open **Profile → Face ID → Set up Face ID** and look at the camera.
@@ -136,6 +138,10 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 |---|---|
 | `production` | deployments: only released, tested code (currently 1.0.0) |
 | `main` | development: new features and dependency updates land here first, then move to `production` in a release |
+
+**Free hosting:** [deploy/oracle/](deploy/oracle/README.md) sets up the same stack on an Oracle Cloud Always Free
+ARM VM with one script (`sudo bash setup.sh --domain your.domain`). GitHub Pages can host only the docs site, not
+the app.
 
 Read the [production checklist](deploy/README.md#production-checklist) before going live.
 
@@ -556,6 +562,8 @@ tests/                  71 tests (geometry, metrics, encryption, pipeline, accou
                         PostgreSQL and Redis backends; the 4 backend tests skip unless EYEAUTH_TEST_PG_URL /
                         EYEAUTH_TEST_REDIS_URL are set)
 deploy/                 Docker Compose stack: Caddy 2.11, app workers, PostgreSQL 19, Valkey 9; deployment guide
+  oracle/               one-script setup for an Oracle Cloud Always Free VM
+SETUP.md                every setup command: local, development, production, Oracle Cloud
 Dockerfile              production image (non-root, read-only, health check)
 docs/                   MkDocs site: architecture, authentication guide, FAQ, model card, training guide, results,
                         release notes, assets
@@ -639,6 +647,125 @@ Full notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [NOTICE](NOTICE)
 Thanks to the InsightFace, AdaFace/CVLFace, EdgeFace (Idiap Research Institute) and Silent-Face-Anti-Spoofing
 (Minivision) authors and the creators of CelebA and LFW, and to the teams behind ONNX Runtime, PyTorch, timm and
 OpenCV.
+
+
+================================================================================
+FILE: SETUP.md
+================================================================================
+
+# Setup
+
+How to install and run Auvora EyeAuth: on your own computer, as a production server, or on a free Oracle Cloud VM.
+
+## 1. Run it on your computer
+
+Works on macOS, Linux and Windows with Python 3.10 or newer. Uses SQLite and in-memory state.
+
+**1. Get the code and create a virtual environment**
+
+```bash
+git clone https://github.com/utkarshverma439/EyeAuth.git
+cd EyeAuth
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+```
+
+**2. Install**
+
+```bash
+pip install -e ".[auth]"           # runtime + cryptography, insightface, FastAPI, uvicorn
+```
+
+**3. Add the model files** (they are never in Git; see [models/README.md](models/README.md))
+
+```
+models/eyeband_ir50_v0.1.onnx            # or the encrypted eyeband_ir50_v0.1.onnx.enc ...
+.cache/keys/model.key                    # ... with its key (64 hex characters, chmod 600)
+models/liveness/2.7_80x80_MiniFASNetV2.onnx
+models/liveness/4_0_0_80x80_MiniFASNetV1SE.onnx
+```
+
+The face detector (InsightFace `det_10g`) downloads to `~/.insightface` on first use.
+
+**4. Create the template-store key** (once; back it up, it encrypts every face template)
+
+```bash
+python -m eyeauth.auth init        # writes .cache/keys/store.key
+```
+
+**5. Start the web app**
+
+```bash
+python -m eyeauth.auth.web         # open http://127.0.0.1:8765
+```
+
+Options: `--port 9000`, `--level standard|high|maximum`, `--host 0.0.0.0` (only on a trusted network).
+
+**6. Try it**
+
+1. Create an account.
+2. Open **Profile → Face ID → Set up Face ID** and look at the camera (it may ask you to turn your head).
+3. Sign out, then click **Face ID**.
+
+Next time, only steps 1 (`cd EyeAuth` and activate `.venv`) and 5 are needed.
+
+## 2. Development
+
+```bash
+pip install -e ".[dev]" torch      # test dependencies
+python -m pytest                   # 71 tests; 4 need PostgreSQL/Valkey and skip without them
+pip install ruff==0.17.6 && ruff check .
+```
+
+Run the backend tests too:
+
+```bash
+docker run -d --rm --name ea-pg -e POSTGRES_PASSWORD=test -e POSTGRES_DB=eyeauth -p 127.0.0.1:55432:5432 postgres:19-alpine
+docker run -d --rm --name ea-vk -p 127.0.0.1:56379:6379 valkey/valkey:9-alpine
+EYEAUTH_TEST_PG_URL=postgresql://postgres:test@127.0.0.1:55432/eyeauth \
+EYEAUTH_TEST_REDIS_URL=redis://127.0.0.1:56379/0 python -m pytest
+docker stop ea-pg ea-vk
+```
+
+Training a model: [docs/training.md](docs/training.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 3. Production server (Docker)
+
+Caddy (automatic HTTPS), several app workers, PostgreSQL 19 and Valkey 9. Needs Docker, a domain name pointing at
+the server, and ports 80/443 open.
+
+```bash
+git clone -b production https://github.com/utkarshverma439/EyeAuth.git && cd EyeAuth
+cp deploy/.env.example deploy/.env       # fill in the domain, keys and passwords
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build --scale app=2
+curl https://auth.example.com/readyz     # {"ok": true, ...}
+```
+
+Full guide, configuration and production checklist: [deploy/README.md](deploy/README.md).
+
+## 4. Free hosting on Oracle Cloud
+
+The same stack on an Oracle Cloud Always Free ARM VM, set up by one script:
+
+```bash
+# on your computer: copy the model files to the VM
+bash deploy/oracle/upload-models.sh ubuntu@<vm-ip> -i ~/.ssh/<key>
+
+# on the VM
+curl -fsSLO https://raw.githubusercontent.com/utkarshverma439/EyeAuth/production/deploy/oracle/setup.sh
+sudo bash setup.sh --domain auth.example.com
+```
+
+Step-by-step guide (creating the VM, opening ports, DNS, updates): [deploy/oracle/README.md](deploy/oracle/README.md).
+
+GitHub Pages can host only the documentation site, not the app.
+
+## Branches
+
+| Branch | Use it for |
+|---|---|
+| `production` | deployments: released, tested code |
+| `main` | development: new work and dependency updates land here first |
 
 
 ================================================================================
@@ -2319,6 +2446,228 @@ A commercially usable model needs a full retrain in which every input has commer
 - a landmark detector with a commercial licence (or a commercial licence for InsightFace models).
 
 The code in this repository can do that retrain; only the inputs must change.
+
+
+================================================================================
+FILE: deploy/README.md
+================================================================================
+
+# Deploying Auvora EyeAuth
+
+This folder runs EyeAuth as a multi-user web service:
+- an **HTTPS reverse proxy** (Caddy, automatic Let's Encrypt certificates);
+- several **stateless app workers** (FastAPI + uvicorn);
+- **PostgreSQL** for accounts, sessions, lockouts and encrypted face templates;
+- **Valkey** (BSD-licensed, Redis-compatible) for in-flight captures and rate limits.
+
+```mermaid
+flowchart LR
+    user(["Browser"]) -- "HTTPS 443" --> caddy["Caddy<br/>TLS · load balancing"]
+    subgraph internal["Private network (no published ports)"]
+        caddy --> app1["app worker"]
+        caddy --> app2["app worker"]
+        caddy --> app3["app worker"]
+        app1 & app2 & app3 --> pg[("PostgreSQL<br/>accounts · sessions · lockouts<br/>AES-256-GCM templates")]
+        app1 & app2 & app3 --> rd[("Valkey (Redis-compatible)<br/>captures (encrypted, 60 s) · rate limits")]
+    end
+    models[["/models (read-only)<br/>eye model (encrypted) · liveness · detector"]] -.-> app1 & app2 & app3
+```
+
+> **Free hosting:** to run this stack on an Oracle Cloud Always Free ARM VM with one script, see
+> [oracle/README.md](oracle/README.md).
+
+> **Before a public launch, read the [production checklist](#production-checklist).** Version 1.0.0 means a stable
+> API, configuration and schema; it is not a security certification. Running it for real people still needs a model
+> you hold the rights to, liveness testing on your cameras, legal review and an independent security review.
+
+## 1. Prepare the host
+
+- Linux with Docker Engine 24+ and the compose plugin.
+- A DNS name pointing at the host, with ports 80 and 443 open.
+- **CPU:** 4 vCPU or more per 2 workers. **RAM:** about 1.5 GB per worker; each worker loads its own models.
+- A models folder, for example `/srv/eyeauth/models`:
+
+```
+/srv/eyeauth/models/
+  eyeband_ir50_v0.1.onnx.enc                 # your eye-band model, encrypted (the image expects this name)
+  liveness/2.7_80x80_MiniFASNetV2.onnx
+  liveness/4_0_0_80x80_MiniFASNetV1SE.onnx
+  insightface/models/buffalo_l/det_10g.onnx  # face detector
+```
+
+Model files are never baked into the image; they are mounted read-only. No model files are distributed with
+EyeAuth: see [models/README.md](../models/README.md) for where they come from, and check each file's licence before
+using it for anything other than research ([THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)).
+
+## 2. Configure
+
+```bash
+cp deploy/.env.example deploy/.env
+python -c "import os; print(os.urandom(32).hex())"   # run once each for EYEAUTH_STORE_KEY, POSTGRES_PASSWORD, REDIS_PASSWORD
+python -m eyeauth.inference encrypt eyeband_ir50_v0.1.onnx /srv/eyeauth/models/eyeband_ir50_v0.1.onnx.enc
+                                                      # prints EYEAUTH_MODEL_KEY
+shasum -a 256 eyeband_ir50_v0.1.onnx                  # EYEAUTH_MODEL_SHA256 (hash of the plain ONNX file)
+```
+
+The `encrypt` command needs EyeAuth installed on the machine where you run it (`pip install -e ".[crypto]"`).
+
+| Variable | Meaning |
+|---|---|
+| `EYEAUTH_DOMAIN` | public host name; Caddy obtains its certificate, and the compose file sets `EYEAUTH_ALLOWED_HOSTS` to it, so the app accepts only this Host. The container health check sends the first `EYEAUTH_ALLOWED_HOSTS` entry as its Host header, so that entry must be a plain host name, not a wildcard |
+| `EYEAUTH_MODELS_DIR` | models folder on the host, mounted read-only at `/models` |
+| `EYEAUTH_STORE_KEY` | encrypts face templates in PostgreSQL and capture state in Valkey. **Back it up**: losing it makes every template unreadable |
+| `EYEAUTH_MODEL_KEY`, `EYEAUTH_MODEL_SHA256` | decrypts the model in memory; the hash refuses a tampered model |
+| `EYEAUTH_LEVEL` | `standard`, `high` (default) or `maximum` |
+| `WORKERS` | uvicorn workers per container |
+| `POSTGRES_PASSWORD`, `REDIS_PASSWORD` | database and cache passwords |
+
+For production, inject the keys from a secrets manager (AWS Secrets Manager, GCP Secret Manager, Vault, Doppler…)
+into the environment rather than keeping them in a file on the host.
+
+## 3. Run
+
+```bash
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build --scale app=3
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env ps
+curl https://auth.example.com/healthz                 # your EYEAUTH_DOMAIN
+```
+
+**Endpoints:**
+- `/healthz`: the process is alive;
+- `/readyz`: models loaded, database and Valkey reachable; returns 503 otherwise;
+- `/metrics`: Prometheus metrics. Caddy hides it from the internet; scrape it on the internal network.
+
+## 4. Scale
+
+- **More traffic.** Raise `--scale app=N` or `WORKERS`. Workers are stateless: any worker can continue any capture,
+  because capture state is in Valkey, and exactly one worker makes each decision.
+- **Bigger databases.** PostgreSQL holds very little per person: a few kilobytes of encrypted vectors per face look.
+- **Face ID at scale.** Face ID without a user name compares against every account. It is calibrated only up to 100
+  accounts and switches itself off above that. For large user bases, sign people in with a user name or password
+  and use the face as a one-to-one check.
+- **Speed.** Detection, liveness and the eye-band network run on the CPU in this image. With an NVIDIA GPU, install
+  `onnxruntime-gpu` in a CUDA base image; EyeAuth then uses the CUDA provider for detection and the eye-band network
+  (liveness stays on the CPU; `EYEAUTH_ACCEL=cpu` forces the CPU). Before trusting the thresholds, check that the
+  GPU embeddings match the CPU ones on the same frames (cosine close to 1).
+
+## 5. Operate
+
+- **Backups.** Back up PostgreSQL (`pg_dump` or managed backups) **and** the store key, separately. Valkey holds
+  only short-lived capture state and rate-limit counters, runs without persistence and needs no backup.
+- **Upgrades.** Update the source and run the `up -d --build` command above again. The schema is created and
+  extended automatically.
+- **PostgreSQL major versions** (for example 19 → 20) cannot open each other's data folder. Before changing the
+  `postgres` image's major version, dump the database (`pg_dump`), start the new version on an empty volume and
+  restore, or use `pg_upgrade`. Minor updates (19.0 → 19.1) need nothing.
+- **Changing the eye model.** Re-calibrate (`scripts/calibrate_policy.py` and
+  `scripts/calibrate_identification.py`, see [docs/training.md](../docs/training.md)), and have every user register
+  again: vectors from different models are not comparable.
+- **Logs.** The app never logs request bodies or frames. The audit table records sign-ins, changes and lockouts
+  without images or vectors.
+
+## Production checklist
+
+| Area | Item | Status in 1.0.0 |
+|---|---|---|
+| Model and data | model trained on data you hold rights and consent for; licences reviewed | **your action**: the reference model (not distributed) is research-only and non-commercial |
+| Accuracy | evaluated on your real cameras, with masks, and per demographic group; thresholds re-calibrated | **your action** |
+| Anti-spoofing | passive liveness, adaptive head-turn challenge, frozen-frame detection, virtual-camera blocking | implemented |
+| Anti-spoofing | independent presentation-attack testing (ISO/IEC 30107-3) | **your action** |
+| Transport | HTTPS, HSTS, secure cookies, Host and Origin checks, CSP | implemented |
+| Abuse | rate limits per IP; per-account and global Face ID lockouts | implemented |
+| Secrets | keys from a secrets manager; key rotation procedure | **your action** (environment variables supported) |
+| Data protection | consent screens, privacy notice, retention policy, DPIA, deletion on request | deletion implemented; the rest is **your action** |
+| Recovery | account recovery without the face (verified e-mail or support process) | **your action** |
+| Assurance | penetration test, threat-model review, monitoring and alerting on `/metrics` | **your action** |
+
+
+================================================================================
+FILE: deploy/oracle/README.md
+================================================================================
+
+# Deploying on Oracle Cloud Always Free
+
+Run the full production stack (Caddy HTTPS, app workers, PostgreSQL, Valkey) on Oracle Cloud's free Ampere
+(ARM64) virtual machine. The stack was tested on ARM64 with the same images.
+
+> Oracle's free-tier limits and rules change; check the current "Always Free" terms. Oracle may reclaim Always Free
+> VMs that stay idle for a long time. This deployment is a demo of a research-licensed model: treat it as such, and
+> read the [production checklist](../README.md#production-checklist) before inviting real users.
+
+## 1. Create the VM (Oracle Cloud console)
+
+1. Sign up at cloud.oracle.com and choose a home region that has Ampere capacity.
+2. **Compute → Instances → Create instance**:
+   - Image: **Canonical Ubuntu 24.04** (or 22.04).
+   - Shape: **VM.Standard.A1.Flex** (Ampere). 2 OCPUs and 12 GB RAM is plenty; up to the free allowance.
+   - Networking: create a VCN with a public subnet, and assign a public IPv4 address.
+   - SSH keys: upload your public key, or download the generated private key.
+3. **Open ports 80 and 443**: Networking → Virtual cloud networks → your VCN → Security Lists → Default Security
+   List → **Add Ingress Rules**: source `0.0.0.0/0`, TCP, destination port `80`; repeat for `443`.
+   (The setup script opens the VM's own firewall; this step opens Oracle's network firewall.)
+
+## 2. Point a domain at the VM
+
+The browser only allows the camera over HTTPS, and HTTPS needs a domain name. Create an `A` record pointing to the
+VM's public IP: any domain you own, or a free name from a dynamic-DNS service such as DuckDNS.
+
+## 3. Copy the model files (from your computer)
+
+Model files never go through Git. From the repository root on your computer:
+
+```bash
+bash deploy/oracle/upload-models.sh ubuntu@<vm-public-ip> -i ~/.ssh/<your-oracle-key>
+```
+
+It uploads `models/eyeband_ir50_v0.1.onnx.enc`, the two liveness models and the face detector
+(`~/.insightface/models/buffalo_l/det_10g.onnx`) to `/srv/eyeauth/models` on the VM. The model key is not uploaded.
+
+## 4. Run the setup script (on the VM)
+
+```bash
+ssh -i ~/.ssh/<your-oracle-key> ubuntu@<vm-public-ip>
+curl -fsSLO https://raw.githubusercontent.com/utkarshverma439/EyeAuth/production/deploy/oracle/setup.sh
+sudo bash setup.sh --domain auth.example.com
+```
+
+It asks once for the model key (paste it; it is not shown and is stored only in `/opt/eyeauth/deploy/.env`,
+mode 600). Then it:
+
+1. installs system updates, automatic security updates, a swap file and Docker;
+2. opens ports 80/443 in the VM firewall (Oracle's Ubuntu images block them by default);
+3. clones the `production` branch to `/opt/eyeauth`;
+4. checks the model files and makes them readable by the app container only;
+5. writes `deploy/.env` with fresh random secrets (store key, database and cache passwords) and the model hash from
+   `models/manifest.json`;
+6. sizes the stack from the VM's CPUs and memory, builds the image and starts everything;
+7. installs a nightly database backup to `/srv/eyeauth/backups` (kept 14 days);
+8. waits until `https://<domain>/readyz` answers.
+
+Options: `--level standard|high|maximum`, `--replicas N`, `--workers N`, `--branch NAME`, `--no-swap`.
+
+**Back up the store key** right away (`sudo grep STORE_KEY /opt/eyeauth/deploy/.env`) in a password manager.
+Without it, nobody can sign in with Face ID again after a reinstall.
+
+## 5. Day-to-day
+
+| Task | Command (on the VM) |
+|---|---|
+| Update to the latest `production` | `sudo bash /opt/eyeauth/deploy/oracle/setup.sh --domain auth.example.com --update` |
+| Status | `sudo docker compose -f /opt/eyeauth/deploy/docker-compose.yml --env-file /opt/eyeauth/deploy/.env ps` |
+| Logs | `sudo docker compose -f /opt/eyeauth/deploy/docker-compose.yml --env-file /opt/eyeauth/deploy/.env logs -f --tail 100` |
+| Restart | `sudo docker compose -f /opt/eyeauth/deploy/docker-compose.yml --env-file /opt/eyeauth/deploy/.env restart app` |
+| Backups | `ls /srv/eyeauth/backups` |
+
+The stack restarts by itself after a reboot.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `https://<domain>` times out | ports 80/443 not open in the VCN security list (step 1.3), or DNS not pointing at the VM yet |
+| certificate errors | DNS was wrong when Caddy started; fix DNS, then `restart caddy` |
+| app keeps restarting | wrong model key or missing model file: check `logs app` |
+| `/readyz` returns 503 | the check that is `false` names the problem (models, database or redis) |
 
 
 ================================================================================

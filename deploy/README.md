@@ -19,6 +19,9 @@ flowchart LR
     models[["/models (read-only)<br/>eye model (encrypted) · liveness · detector"]] -.-> app1 & app2 & app3
 ```
 
+> **Free hosting:** to run this stack on an Oracle Cloud Always Free ARM VM with one script, see
+> [oracle/README.md](oracle/README.md).
+
 > **Before a public launch, read the [production checklist](#production-checklist).** Version 1.0.0 means a stable
 > API, configuration and schema; it is not a security certification. Running it for real people still needs a model
 > you hold the rights to, liveness testing on your cameras, legal review and an independent security review.

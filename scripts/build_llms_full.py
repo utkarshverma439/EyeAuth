@@ -32,6 +32,7 @@ OUT = ROOT / "llms-full.txt"
 
 ORDER = [
     "README.md",
+    "SETUP.md",
     "docs/faq.md",
     "docs/ARCHITECTURE.md",
     "docs/authentication.md",
@@ -41,6 +42,8 @@ ORDER = [
     "docs/releases/v1.0.0.md",
     "CHANGELOG.md",
     "models/README.md",
+    "deploy/README.md",
+    "deploy/oracle/README.md",
     "THIRD_PARTY_NOTICES.md",
 ]
 EXCLUDE = {"docs/promotion.md", "docs/index.md"}

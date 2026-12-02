@@ -16,8 +16,13 @@ RUN pip wheel --no-cache-dir --wheel-dir /wheels ".[server]"
 FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libglib2.0-0 && rm -rf /var/lib/apt/lists/* \
  && useradd --uid 10001 --create-home --shell /usr/sbin/nologin eyeauth
+# insightface depends on the GUI build `opencv-python`, which needs X11/OpenGL libraries the slim image lacks and
+# shadows the headless build. Keep only `opencv-python-headless` (same cv2 API, no GUI libraries).
 RUN --mount=type=bind,from=build,source=/wheels,target=/wheels \
-    pip install --no-cache-dir --no-index --find-links=/wheels "auvora-eyeauth[server]"
+    pip install --no-cache-dir --no-index --find-links=/wheels "auvora-eyeauth[server]" \
+ && pip uninstall -y opencv-python opencv-python-headless \
+ && pip install --no-cache-dir --no-index --find-links=/wheels --no-deps opencv-python-headless \
+ && python -c "import cv2, onnxruntime, insightface, eyeauth.auth.web.app"
 USER eyeauth
 WORKDIR /home/eyeauth
 ENV PYTHONUNBUFFERED=1 \
