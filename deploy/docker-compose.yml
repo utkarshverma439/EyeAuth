@@ -60,7 +60,7 @@ services:
 
   redis:
     # Valkey: the BSD-licensed, Redis-compatible fork (Linux Foundation); Redis 7.4+ is not OSI-licensed
-    image: valkey/valkey:8-alpine
+    image: valkey/valkey:9-alpine
     restart: unless-stopped
     command: ["valkey-server", "--requirepass", "${REDIS_PASSWORD}", "--save", "", "--appendonly", "no"]
     environment:
