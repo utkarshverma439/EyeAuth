@@ -5,7 +5,7 @@
 # and pass keys through the environment or a secrets manager. See deploy/README.md.
 
 # ---- build stage: compile wheels (insightface needs a C++ compiler) ------------------------------------------
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE NOTICE THIRD_PARTY_NOTICES.md ./
@@ -13,7 +13,7 @@ COPY eyeauth ./eyeauth
 RUN pip wheel --no-cache-dir --wheel-dir /wheels ".[server]"
 
 # ---- runtime stage -------------------------------------------------------------------------------------------
-FROM python:3.12-slim
+FROM python:3.15-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libglib2.0-0 && rm -rf /var/lib/apt/lists/* \
  && useradd --uid 10001 --create-home --shell /usr/sbin/nologin eyeauth
 RUN --mount=type=bind,from=build,source=/wheels,target=/wheels \
